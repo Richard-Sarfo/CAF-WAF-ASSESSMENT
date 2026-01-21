@@ -1,0 +1,44 @@
+# Project README: AWS Migration Strategy (WAF & CAF Alignment)
+
+## Project Overview
+
+This project outlines a strategic migration of a legacy two-tier on-premises application to the AWS Cloud. The migration is designed using the **AWS Well-Architected Framework (WAF)** and the **AWS Cloud Adoption Framework (CAF)** to ensure the new architecture is secure, high-performing, resilient, and efficient.
+
+## Existing On-Premises Architecture
+
+The initial environment consisted of a monolithic setup with several critical risks:
+
+* **Frontend**: A single web server (Apache/Nginx) running on a physical or virtual machine.
+* **Backend**: A single relational database (MySQL/PostgreSQL/SQL Server) with no built-in high availability or replication.
+* **Key Risks**: Single points of failure, manual deployments, lack of encryption, and fixed capital expenditure (CapEx) costs.
+
+## Proposed AWS Architecture
+
+The revised architecture replaces manual, fragile components with cloud-native managed services:
+
+* **Reliability**: Migration to **Amazon RDS (Multi-AZ)** for automated failover and **Application Load Balancers (ALB)** to eliminate single points of failure.
+* **Scalability**: Implementation of **AWS Auto Scaling** to handle traffic surges automatically.
+* **Security**: Adoption of the principle of least privilege via **AWS IAM**, centralized secrets management, and encryption at rest/transit using **AWS KMS**.
+* **Operations**: Transition to **Infrastructure as Code (IaC)** and automated CI/CD pipelines using **AWS CodePipeline**.
+
+## Framework Evaluations
+
+### AWS Well-Architected Framework (WAF)
+
+The project includes a pillar-by-pillar gap analysis:
+
+* **Operational Excellence**: Transitioning from manual tasks to automated logging and monitoring via **Amazon CloudWatch**.
+* **Cost Optimization**: Moving from over-provisioned hardware to a pay-as-you-go model using **AWS Cost Explorer**.
+
+### AWS Cloud Adoption Framework (CAF)
+
+A readiness summary was conducted across six perspectives:
+
+* **Governance**: Establishing organizational guardrails using **AWS Organizations** and **AWS Config**.
+* **People**: Focusing on cloud upskilling and the creation of a Cloud Center of Excellence (CCoE).
+* **Platform**: Utilizing **AWS Control Tower** to create a secure multi-account landing zone.
+
+## How to Use
+
+1. Review the `Cloud lab.ipynb` notebook for the full framework evaluation and gap analysis.
+2. The architecture diagram can be recreated in **draw.io** using the Mermaid code provided in the project documentation.
