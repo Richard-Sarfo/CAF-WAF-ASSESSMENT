@@ -1,44 +1,66 @@
-# Project README: AWS Migration Strategy (WAF & CAF Alignment)
+# AWS Migration Strategy: WAF & CAF Alignment
 
-## Project Overview
+![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-Cloud--Native-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Evaluation-brightgreen?style=for-the-badge)
+
+## 📖 Table of Contents
+- [Project Overview](#-project-overview)
+- [Architecture](#-architecture)
+  - [Existing On-Premises Architecture](#existing-on-premises-architecture)
+  - [Proposed AWS Architecture](#proposed-aws-architecture)
+- [Framework Evaluations](#-framework-evaluations)
+  - [AWS Well-Architected Framework (WAF)](#aws-well-architected-framework-waf)
+  - [AWS Cloud Adoption Framework (CAF)](#aws-cloud-adoption-framework-caf)
+- [How to Use](#-how-to-use)
+
+## 📌 Project Overview
 
 This project outlines a strategic migration of a legacy two-tier on-premises application to the AWS Cloud. The migration is designed using the **AWS Well-Architected Framework (WAF)** and the **AWS Cloud Adoption Framework (CAF)** to ensure the new architecture is secure, high-performing, resilient, and efficient.
 
-## Existing On-Premises Architecture
+## 🏗️ Architecture
+
+![Architecture Diagram](./Architecture.drawio.png)
+
+### Existing On-Premises Architecture
 
 The initial environment consisted of a monolithic setup with several critical risks:
 
-* **Frontend**: A single web server (Apache/Nginx) running on a physical or virtual machine.
-* **Backend**: A single relational database (MySQL/PostgreSQL/SQL Server) with no built-in high availability or replication.
-* **Key Risks**: Single points of failure, manual deployments, lack of encryption, and fixed capital expenditure (CapEx) costs.
+- **Frontend**: A single web server (Apache/Nginx) running on a physical or virtual machine.
+- **Backend**: A single relational database (MySQL/PostgreSQL/SQL Server) with no built-in high availability or replication.
+- **Key Risks**:
+  - Single points of failure.
+  - Manual deployments.
+  - Lack of encryption.
+  - Fixed capital expenditure (CapEx) costs.
 
-## Proposed AWS Architecture
+### Proposed AWS Architecture
 
 The revised architecture replaces manual, fragile components with cloud-native managed services:
 
-* **Reliability**: Migration to **Amazon RDS (Multi-AZ)** for automated failover and **Application Load Balancers (ALB)** to eliminate single points of failure.
-* **Scalability**: Implementation of **AWS Auto Scaling** to handle traffic surges automatically.
-* **Security**: Adoption of the principle of least privilege via **AWS IAM**, centralized secrets management, and encryption at rest/transit using **AWS KMS**.
-* **Operations**: Transition to **Infrastructure as Code (IaC)** and automated CI/CD pipelines using **AWS CodePipeline**.
+- **Reliability**: Migration to **Amazon RDS (Multi-AZ)** for automated failover and **Application Load Balancers (ALB)** to eliminate single points of failure.
+- **Scalability**: Implementation of **AWS Auto Scaling** to handle traffic surges automatically.
+- **Security**: Adoption of the principle of least privilege via **AWS IAM**, centralized secrets management, and encryption at rest/transit using **AWS KMS**.
+- **Operations**: Transition to **Infrastructure as Code (IaC)** and automated CI/CD pipelines using **AWS CodePipeline**.
 
-## Framework Evaluations
+## 🛡️ Framework Evaluations
 
 ### AWS Well-Architected Framework (WAF)
 
-The project includes a pillar-by-pillar gap analysis:
+The project includes a pillar-by-pillar gap analysis to ensure adherence to AWS best practices:
 
-* **Operational Excellence**: Transitioning from manual tasks to automated logging and monitoring via **Amazon CloudWatch**.
-* **Cost Optimization**: Moving from over-provisioned hardware to a pay-as-you-go model using **AWS Cost Explorer**.
+- **Operational Excellence**: Transitioning from manual tasks to automated logging and monitoring via **Amazon CloudWatch**.
+- **Cost Optimization**: Moving from over-provisioned hardware to a pay-as-you-go model using **AWS Cost Explorer**.
 
 ### AWS Cloud Adoption Framework (CAF)
 
-A readiness summary was conducted across six perspectives:
+A readiness summary was conducted across six perspectives to validate business and technical alignment:
 
-* **Governance**: Establishing organizational guardrails using **AWS Organizations** and **AWS Config**.
-* **People**: Focusing on cloud upskilling and the creation of a Cloud Center of Excellence (CCoE).
-* **Platform**: Utilizing **AWS Control Tower** to create a secure multi-account landing zone.
+- **Governance**: Establishing organizational guardrails using **AWS Organizations** and **AWS Config**.
+- **People**: Focusing on cloud upskilling and the creation of a Cloud Center of Excellence (CCoE).
+- **Platform**: Utilizing **AWS Control Tower** to create a secure multi-account landing zone.
 
-## How to Use
+## 🚀 How to Use
 
-1. Review the `Cloud lab.ipynb` notebook for the full framework evaluation and gap analysis.
-2. The architecture diagram can be recreated in **draw.io** using the Mermaid code provided in the project documentation.
+1. **Notebook Execution**: Review the `aws_waf_caf_assessment.md.ipynb` notebook for the full framework evaluation and gap analysis.
+2. **Architecture Editing**: The architecture diagram can be viewed at `Architecture.drawio.png` or recreated/edited in **draw.io** using the Mermaid code provided in the project documentation.
